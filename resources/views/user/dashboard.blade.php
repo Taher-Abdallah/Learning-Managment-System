@@ -1,5 +1,5 @@
 <div class="container">
-    <h1>Hello from User Dashboard</h1>
+    <h1>Hello from {{ auth()->user()->role }} Dashboard</h1>
 </div>
 
 <form method="POST" action="{{ route('logout') }}">

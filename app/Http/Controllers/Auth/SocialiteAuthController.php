@@ -36,7 +36,11 @@ class SocialiteAuthController extends Controller
 
         Auth::login($user,true);
 
-        return redirect()->route('user.dashboard');
+        if (Auth::user()->role == 'instructor') {
+            return redirect()->intended(route('instructor.dashboard'));
+        }
+        return redirect()->intended(route('user.dashboard'));
+        
 
     }
 }

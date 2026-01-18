@@ -2,6 +2,7 @@
 
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Foundation\Application;
+use App\Http\Middleware\CheckRoleMiddleware;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
 
@@ -27,6 +28,10 @@ return Application::configure(basePath: dirname(__DIR__))
             return route('user.dashboard');
         }
         });
+
+        $middleware->alias([
+            'checkRole' => CheckRoleMiddleware::class
+            ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         //
