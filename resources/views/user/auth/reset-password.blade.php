@@ -77,7 +77,7 @@
 
 
 
-                            <a class="back_btn" href="index.html">Back to Home</a>
+                            <a class="back_btn" href="{{ url()->previous()}}">Back to Home</a>
     </section>
     <!--===========================
         SIGN IN END

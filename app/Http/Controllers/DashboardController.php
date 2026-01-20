@@ -8,11 +8,11 @@ class DashboardController extends Controller
 {
     public function userDashboard()
     {
-        return view('user.dashboard');
+        return view('front.pages.student-dashboard.index');
     }
 
     public function instructorDashboard()
     {
-        return view('user.instructor-dashboard');
+        return view('front.pages.instructor-dashboard.index');
     }
 }
