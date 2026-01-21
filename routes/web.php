@@ -1,19 +1,17 @@
 <?php
 
-use App\Http\Controllers\Auth\SocialiteAuthController;
-use App\Http\Controllers\DashboardController;
-use App\Http\Controllers\Front\HomeController;
-use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\Front\HomeController;
+use App\Http\Controllers\Front\DashboardController;
+use App\Http\Controllers\Auth\SocialiteAuthController;
 
 
 //-----------------------------------------------Home Routes------------------------------------------//
 Route::get('/', [HomeController::class, 'index'])->name('home');
 
 
-Route::get('/admin/dashboard', function () {
-    return view('admin.dashboard');
-})->name('admin.dashboard')->middleware('auth:admin');
+
 
 //-----------------------------------------------Dashboard For Students and Instructor Routes------------------------------------------//
 

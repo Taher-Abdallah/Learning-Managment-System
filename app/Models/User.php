@@ -24,6 +24,9 @@ class User extends Authenticatable
         'password',
         'provider',
         'provider_id',
+        'role',
+        'document',
+        'approve_status',
         'email_verified_at',
     ];
 
