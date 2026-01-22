@@ -43,8 +43,9 @@ class RegisteredUserController extends Controller
         if (!in_array($request->type, ['student', 'instructor'])) {
             abort(404);
         }
-
-        $filePath= $this->uploadFile($request->file('document'),'Instructor-Documents');
+        if ($request->hasFile('document')) {
+            $filePath = $this->uploadFile($request->file('document'), 'Instructor-Documents');
+        }
         $user = User::create([
             'name' => $request->first_name . ' ' . $request->last_name,
             'email' => $request->email,

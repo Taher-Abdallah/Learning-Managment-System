@@ -17,6 +17,8 @@ Route::get('/', [HomeController::class, 'index'])->name('home');
 
 Route::controller(DashboardController::class)->middleware('auth:web')->group(function () {
     Route::get('/user/dashboard', 'userDashboard')->middleware('checkRole:user')->name('user.dashboard');
+    Route::get('/user/become-instructor', 'becomeInstructor')->middleware('checkRole:user')->name('user.become-instructor');
+    Route::put('/user/become-instructor/{id}', 'updateInstructor')->name('user.update-instructor');
     Route::get('/instructor/dashboard', 'instructorDashboard')->middleware('checkRole:instructor')->name('instructor.dashboard');
 });
 

@@ -19,6 +19,6 @@ class CheckRoleMiddleware
             return $next($request);
         }
 
-        return abort(403, 'Unauthorized action Only For Instructors.');
+        return redirect()->route('home');
     }
 }
