@@ -14,7 +14,7 @@
                         </div>
                         <ul class="wsus__dashboard_sidebar_menu">
                             <li>
-                                <a href="dashboard.html" class="active">
+                                <a href="{{ route('user.dashboard') }}" @if (request()->routeIs('user.dashboard')) class="active" @endif>
                                     <div class="img">
                                         <img src="{{ asset('user-assets') }}/images/dash_icon_8.png" alt="icon"
                                             class="img-fluid w-100">
@@ -23,7 +23,7 @@
                                 </a>
                             </li>
                             <li>
-                                <a href="dashboard_profile.html">
+                                <a href="{{ route('student.profile') }}" @if (request()->routeIs('student.profile')) class="active" @endif class="{{ request()->routeIs('student.profile') ? 'active' : '' }}">
                                     <div class="img">
                                         <img src="{{ asset('user-assets') }}/images/dash_icon_1.png" alt="icon"
                                             class="img-fluid w-100">

@@ -26,8 +26,18 @@ class User extends Authenticatable
         'provider_id',
         'role',
         'document',
+        'bio',
+        'image',
+        'gender',
+        'headline',
         'approve_status',
         'email_verified_at',
+        'facebook',
+        'linkedin',
+        'github',
+        'x',
+        'website',
+
     ];
 
     /**

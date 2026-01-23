@@ -13,4 +13,14 @@ Trait FileUpload
 
         return '/' . $directory . '/' . $fileName;
     }
+
+    //delete file from the public folder
+    public function deleteFile($path)
+    {
+        if (!$path) return;
+
+        if (file_exists(public_path($path)) && is_file(public_path($path))) {
+            unlink(public_path($path));
+        }
+    }
 }
