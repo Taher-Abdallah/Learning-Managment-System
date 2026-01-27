@@ -22,14 +22,17 @@ Route::controller(DashboardController::class)->middleware('auth:web')->group(fun
     Route::put('/user/become-instructor/{id}', 'updateInstructor')->name('user.update-instructor');
 });
 
+//****************************  Update-Profile Routes *************************************//
+
 Route::controller(ProfileController::class)->middleware('auth:web')->group(function () {
     Route::get('/profile', 'index')->name('student.profile');
     Route::get('/instructor/profile', 'instructorProfile')->name('instructor.profile');
     Route::put('/profile/update/{id}', 'update')->name('student.update');
     Route::put('/user/profile/update-password/{id}', 'updatePassword')->name('student.update-password');
     Route::put('/user/profile/update-social/{id}', 'updateSocial')->name('student.update-social');
-
 });
+
+
 
 
 

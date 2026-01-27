@@ -3,7 +3,7 @@
 <html lang="en">
 
 @include('admin.layouts.head')
-
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
 <body>
     <script src="{{ asset('admin-assets') }}/js/demo-theme.min.js?1692870487"></script>
     <div class="page">

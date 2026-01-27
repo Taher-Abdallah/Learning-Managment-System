@@ -1,17 +1,18 @@
 <?php
 
-use App\Http\Controllers\Admin\Auth\AuthenticatedSessionController;
-use App\Http\Controllers\Admin\Auth\ConfirmablePasswordController;
-use App\Http\Controllers\Admin\Auth\EmailVerificationNotificationController;
-use App\Http\Controllers\Admin\Auth\EmailVerificationPromptController;
-use App\Http\Controllers\Admin\Auth\NewPasswordController;
-use App\Http\Controllers\Admin\Auth\PasswordController;
-use App\Http\Controllers\Admin\Auth\PasswordResetLinkController;
-use App\Http\Controllers\Admin\Auth\RegisteredUserController;
-use App\Http\Controllers\Admin\Auth\VerifyEmailController;
-use App\Http\Controllers\Admin\DashboardController;
-use App\Http\Controllers\Admin\InstructorRequestController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\Auth\PasswordController;
+use App\Http\Controllers\Admin\CourseLanguageController;
+use App\Http\Controllers\Admin\Auth\NewPasswordController;
+use App\Http\Controllers\Admin\Auth\VerifyEmailController;
+use App\Http\Controllers\Admin\InstructorRequestController;
+use App\Http\Controllers\Admin\Auth\RegisteredUserController;
+use App\Http\Controllers\Admin\Auth\PasswordResetLinkController;
+use App\Http\Controllers\Admin\Auth\ConfirmablePasswordController;
+use App\Http\Controllers\Admin\Auth\AuthenticatedSessionController;
+use App\Http\Controllers\Admin\Auth\EmailVerificationPromptController;
+use App\Http\Controllers\Admin\Auth\EmailVerificationNotificationController;
 
 Route::name('admin.')->prefix('admin')->group(function () {
     
@@ -72,8 +73,12 @@ Route::middleware('auth:admin')->prefix('admin')->name('admin.')->group(function
         //######################### Admin Dashboard Routes ############################
         Route::get('/dashboard', DashboardController::class)->name('dashboard');
 
+        //######################### Instructor Request Routes ############################
         Route::get('/instructor-request', [InstructorRequestController::class, 'index'])->name('instructor-request');
         Route::get('/instructor-request/download-document/{id}', [InstructorRequestController::class, 'download'])->name('instructor-request.download');
         Route::put('/instructor-request/update-status/{id}', [InstructorRequestController::class, 'update'])->name('instructor-request.update');
+
+        //######################### Course Language Routes ############################
+        Route::resource('course-language', CourseLanguageController::class);
     }
 );
