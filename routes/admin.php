@@ -13,6 +13,7 @@ use App\Http\Controllers\Admin\Auth\ConfirmablePasswordController;
 use App\Http\Controllers\Admin\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\Admin\Auth\EmailVerificationPromptController;
 use App\Http\Controllers\Admin\Auth\EmailVerificationNotificationController;
+use App\Http\Controllers\Admin\CourseLevelController;
 
 Route::name('admin.')->prefix('admin')->group(function () {
     
@@ -80,5 +81,9 @@ Route::middleware('auth:admin')->prefix('admin')->name('admin.')->group(function
 
         //######################### Course Language Routes ############################
         Route::resource('course-language', CourseLanguageController::class);
+
+        //######################### Course Level Routes ############################
+        Route::resource('course-level', CourseLevelController::class);
+
     }
 );

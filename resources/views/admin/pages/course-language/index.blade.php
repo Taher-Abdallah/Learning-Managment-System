@@ -49,10 +49,8 @@
                                     <div class="mb-3">
                                         <label class="form-label">Status</label>
                                         <select name="is_active" class="form-select">
-                                            <option value="1" {{ old('is_active') == 1 ? 'selected' : '' }}>Active
-                                            </option>
-                                            <option value="0" {{ old('is_active') == 0 ? 'selected' : '' }}>Inactive
-                                            </option>
+                                            <option value="1" selected>Active</option>
+                                            <option value="0">Inactive</option>
                                         </select>
                                         <x-error-validation field="is_active" />
                                     </div>
@@ -88,7 +86,7 @@
 
                                     <tbody class="table-tbody">
 
-                                        @foreach ($courseLanguages as $courseLanguage)
+                                        @forelse ($courseLanguages as $courseLanguage)
                                             <tr>
                                                 <td class="sort-name">{{ $courseLanguage->name }}</td>
                                                 <td class="sort-type">
@@ -125,53 +123,18 @@
                                             </tr>
 
                                             {{-- Modal Edit show  --}}
-                                            <div class="modal modal-blur fade" id="modal-edit" tabindex="-1"
-                                                aria-hidden="true">
-                                                <div class="modal-dialog modal-dialog-centered">
-                                                    <div class="modal-content">
-                                                        <form id="edit-form" action="" method="POST">
-                                                            @csrf
-                                                            @method('PUT')
-                                                            <input type="hidden" name="url_fixed" id="url_fixed"
-                                                                value="{{ old('url_fixed') }}">
-                                                            <div class="modal-header">
-                                                                <h5 class="modal-title">Update Language</h5>
-                                                                <button type="button" class="btn-close"
-                                                                    data-bs-dismiss="modal"></button>
-                                                            </div>
-
-                                                            <div class="modal-body">
-                                                                <div class="mb-3">
-                                                                    <label class="form-label">Name</label>
-                                                                    <input type="text" name="name" id="edit-name"
-                                                                        class="form-control">
-                                                                    <x-error-validation field="name" bag="updateBag" />
-                                                                </div>
-
-                                                                <div class="mb-3">
-                                                                    <label class="form-label">Status</label>
-                                                                    <select name="is_active" id="edit-status"
-                                                                        class="form-select">
-                                                                        <option value="1">Active</option>
-                                                                        <option value="0">Inactive</option>
-                                                                    </select>
-                                                                    <x-error-validation field="is_active"
-                                                                        bag="updateBag" />
-                                                                </div>
-                                                            </div>
-
-                                                            <div class="modal-footer">
-                                                                <button type="button" class="btn me-auto"
-                                                                    data-bs-dismiss="modal">Close</button>
-                                                                <button type="submit" class="btn btn-primary">Update
-                                                                    Language</button>
-                                                            </div>
-                                                        </form>
-                                                    </div>
-                                                </div>
-                                            </div>
+                                            @include('admin.pages.course-language.edit-modal')
                                             {{-- End Modal  --}}
-                                        @endforeach
+
+                                            {{-- Modal Delete --}}
+
+                                            @include('admin.pages.course-language.delete-modal')
+
+                                        @empty
+                                            <tr>
+                                                <td colspan="7" class="text-center">No Data Found</td>
+                                            </tr>
+                                        @endforelse
 
                                     </tbody>
                                 </table>
@@ -187,45 +150,6 @@
 
 
 
-    {{-- Modal Delete --}}
-    <div class="modal modal-blur fade" id="modal-delete" tabindex="-1" aria-hidden="true">
-        <div class="modal-dialog modal-sm modal-dialog-centered">
-            <div class="modal-content">
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                <div class="modal-status bg-danger"></div>
-                <div class="modal-body text-center py-4">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="icon mb-2 text-danger icon-lg" width="24"
-                        height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none"
-                        stroke-linecap="round" stroke-linejoin="round">
-                        <path stroke="none" d="M0 0h24v24H0z" fill="none" />
-                        <path d="M12 9v4" />
-                        <path d="M12 17h.01" />
-                        <path
-                            d="M5 19h14a2 2 0 0 0 1.84 -2.75l-7.1 -12.25a2 2 0 0 0 -3.5 0l-7.1 12.25a2 2 0 0 0 1.75 2.75" />
-                    </svg>
-                    <h3>Are you sure?</h3>
-                    <div class="text-muted">Do you really want to remove this language? This action cannot be undone.</div>
-                </div>
-                <div class="modal-footer">
-                    <div class="w-100">
-                        <div class="row">
-                            <div class="col">
-                                <a href="#" class="btn w-100" data-bs-dismiss="modal">Cancel</a>
-                            </div>
-                            <div class="col">
-                                <form id="delete-form" method="POST"
-                                    action="{{ route('admin.course-language.destroy', $courseLanguage->id) }}">
-                                    @csrf
-                                    @method('DELETE')
-                                    <button type="submit" class="btn btn-danger w-100">Yes, Delete</button>
-                                </form>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
 
 
 
@@ -252,6 +176,8 @@
             });
         </script>
     @endif
+
+
     <script>
         $(document).ready(function() {
             $('.edit-btn').on('click', function() {

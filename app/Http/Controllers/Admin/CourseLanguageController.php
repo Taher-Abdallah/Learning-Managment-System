@@ -14,12 +14,7 @@ class CourseLanguageController extends Controller
     public function index(Request $request)
     {
         $courseLanguages=CourseLanguage::get();
-        $editItem = null;
-
-        if ($request->edit) {
-            $editItem = CourseLanguage::findOrFail($request->edit);
-        }
-        return view('admin.pages.course-language.index',compact(['courseLanguages','editItem'])); 
+        return view('admin.pages.course-language.index',compact('courseLanguages')); 
     }
 
 
