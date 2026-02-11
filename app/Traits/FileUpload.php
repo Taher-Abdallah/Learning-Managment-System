@@ -8,12 +8,16 @@ Trait FileUpload
 {
     public function uploadFile(UploadedFile $file, $directory = 'uploads'): string
     {
-        $fileName= 'LMS-' . time() . '.' . $file->getClientOriginalExtension();
-        $file->move(public_path($directory), $fileName);
+        // بنحدد اسم الملف
+        $fileName = 'LMS-' . time() . '.' . $file->getClientOriginalExtension();
 
-        return '/' . $directory . '/' . $fileName;
+    
+
+        $path = $file->storeAs($directory, $fileName, 'public');
+
+        // بنرجع المسار عشان يتخزن في الداتابيز
+        return '/storage/' . $path;
     }
-
     //delete file from the public folder
     public function deleteFile($path)
     {

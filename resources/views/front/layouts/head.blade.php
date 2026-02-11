@@ -24,4 +24,5 @@
     <link rel=" stylesheet" href="{{ asset('user-assets') }}/css/spacing.css">
     <link rel="stylesheet" href="{{ asset('user-assets') }}/css/style.css">
     <link rel="stylesheet" href="{{ asset('user-assets') }}/css/responsive.css">
+    @livewireStyles
 </head>

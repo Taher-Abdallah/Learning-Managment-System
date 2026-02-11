@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 
+@stack('styles')
 @include('front.layouts.head')
 
 <body class="home_3">
@@ -274,7 +275,8 @@
         SCROLL BUTTON END
     =================================-->
 
-@include('front.layouts.script')
+    @include('front.layouts.script')
+    @stack('scripts')
 
 </body>
 

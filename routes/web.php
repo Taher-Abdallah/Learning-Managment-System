@@ -1,11 +1,13 @@
 <?php
 
+use UniSharp\LaravelFilemanager\Lfm;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Front\HomeController;
+use App\Http\Controllers\Front\CourseController;
 use App\Http\Controllers\Front\ProfileController;
 use App\Http\Controllers\Front\DashboardController;
 use App\Http\Controllers\Auth\SocialiteAuthController;
-
+use App\Http\Controllers\Front\CourseChapterController;
 
 //-----------------------------------------------Home Routes------------------------------------------//
 Route::get('/', [HomeController::class, 'index'])->name('home');
@@ -32,8 +34,16 @@ Route::controller(ProfileController::class)->middleware('auth:web')->group(funct
     Route::put('/user/profile/update-social/{id}', 'updateSocial')->name('student.update-social');
 });
 
+Route::middleware('auth:web')->prefix('instructor/dashboard')->name('instructor.')->group(function () {
+    Route::resource('courses', CourseController::class)->except(['show']);
+    Route::post('courses-chapter/{id}', [CourseChapterController::class, 'store'])->name('courses-chapter.store');
+
+});
 
 
+Route::group(['prefix' => 'laravel-filemanager', 'middleware' => ['web']], function () {
+    Lfm::routes();
+});
 
 
 //-----------------------------------------------Auth Routes------------------------------------------//

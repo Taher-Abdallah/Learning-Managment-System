@@ -32,7 +32,7 @@
                                 </a>
                             </li>
                             <li>
-                                <a href="dashboard_courses.html">
+                                <a href="{{ route('instructor.courses.index') }}" @if (request()->routeIs('instructor.courses.index')) class="active" @endif class="{{ request()->routeIs('instructor.courses.index') ? 'active' : '' }}">
                                     <div class="img">
                                         <img src="{{ asset('user-assets') }}/images/dash_icon_2.png" alt="icon"
                                             class="img-fluid w-100">

@@ -53,7 +53,12 @@ class CategoryController extends Controller
 
     public function destroy($id)
     {
+
         $category = Category::findOrFail($id);
+
+        if ($category->children()->exists()) {
+            return back()->with('error', 'You can not delete this category');
+        }
         if ($category->image) {
             $this->deleteFile($category->image);
         }
