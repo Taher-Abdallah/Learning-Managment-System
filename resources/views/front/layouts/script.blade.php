@@ -42,6 +42,24 @@
     <script src="{{ asset('user-assets') }}/js/main.js"></script>
     <script src="/vendor/laravel-filemanager/js/stand-alone-button.js"></script>
     <script src="{{ asset('vendor/laravel-filemanager/js/filemanager.js') }}"></script>
+    <script src="//cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script>
+        window.addEventListener('showSweetAlert', event => {
+                // لاحظ استخدام event.detail[0] أو التأكد من المسار
+                const data = event.detail[0] ? event.detail[0] : event.detail;
+    
+                Swal.fire({
+                    title: data.title,
+                    text: data.text,
+                    icon: data.icon,
+                    toast: true,
+                    position: 'top-right',
+                    showConfirmButton: false,
+                    timer: 3000,
+                    timerProgressBar: true
+                });
+            });
+    </script>
     @livewireScripts
 
     {{-- <script src="https://cdn.jsdelivr.net/gh/livewire/sortable@v1.x.x/dist/livewire-sortable.js"></script>

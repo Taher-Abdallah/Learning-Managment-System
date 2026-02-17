@@ -380,32 +380,32 @@
                         <div class="wsus__single_courses_3">
                             <div class="wsus__single_courses_3_img">
                                 {{-- course image --}}
-                                <img src="{{ $course->thumbnail }}" alt="Courses"
-                                    class="img-fluid" />
+                                <img src="{{ $course->thumbnail }}" alt="Courses" class="img-fluid" />
                                 <ul>
                                     <li>
-                                        {{-- love icon image  --}}
+                                        {{-- love icon image --}}
                                         <a href="#">
                                             <img src="{{ asset('user-assets') }}/images/love_icon_black.png" alt="Love"
                                                 class="img-fluid" />
                                         </a>
                                     </li>
                                     <li>
-                                        {{-- compare icon image  --}}
+                                        {{-- compare icon image --}}
                                         <a href="#">
                                             <img src="{{ asset('user-assets') }}/images/compare_icon_black.png"
                                                 alt="Compare" class="img-fluid" />
                                         </a>
                                     </li>
                                     <li>
-                                        {{-- cart image  --}}
+                                        {{-- cart image --}}
                                         <a href="#">
                                             <img src="{{ asset('user-assets') }}/images/cart_icon_black_2.png"
                                                 alt="Cart" class="img-fluid" />
                                         </a>
                                     </li>
                                 </ul>
-                                <span class="time"><i class="far fa-clock"></i> {{ $course->duration ?? 'N/A' }} Hours</span>
+                                <span class="time"><i class="far fa-clock"></i> {{ $course->duration ?? 'N/A' }}
+                                    Hours</span>
                             </div>
                             <div class="wsus__single_courses_text_3">
                                 <div class="rating_area">
@@ -420,27 +420,32 @@
                                     </p>
                                 </div>
 
-                                <a class="title" href="{{ route('course-page.show', $course->slug) }}">{{ $course->title }}</a>
+                                <a class="title" href="{{ route('course-page.show', $course->slug) }}">{{ $course->title
+                                    }}</a>
                                 <ul>
                                     <li>{{ $course->lessons->count() }} Lessons</li>
                                     <li>38 Student</li>
                                 </ul>
                                 <a class="author" href="#">
                                     <div class="img">
-                                        <img src="{{ $course->instructor->image }}" alt="Author"
-                                            class="img-fluid" />
+                                        <img src="{{ $course->instructor->image }}" alt="Author" class="img-fluid" />
                                     </div>
                                     <h4>{{ $course->instructor->name }}</h4>
                                 </a>
                             </div>
+
                             <div class="wsus__single_courses_3_footer">
-                                <a class="common_btn" href="#">Enroll <i class="far fa-arrow-right"></i></a>
+
+                                <livewire:cart.add-to-cart :courseId="$course->id" />
                                 <p>
                                     @if ($course->discount)
                                     <del>${{ $course->price }}</del>
                                     {{-- course after discount make fn --}}
-                                    ${{ $course->discount }}</p>  
-                                    @endif
+                                    ${{ $course->price - $course->discount }}
+                                </p>
+                                @else
+                                ${{ $course->price }}</p>
+                                @endif
                             </div>
                         </div>
                     </div>
@@ -482,3 +487,4 @@
 </section>
 
 @endsection
+

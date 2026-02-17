@@ -7,13 +7,16 @@ use App\Http\Controllers\Front\CourseController;
 use App\Http\Controllers\Front\ProfileController;
 use App\Http\Controllers\Front\DashboardController;
 use App\Http\Controllers\Auth\SocialiteAuthController;
+use App\Http\Controllers\Front\CartController;
 use App\Http\Controllers\Front\CourseChapterController;
 use App\Http\Controllers\Front\CoursePageController;
+use App\Models\Cart;
 
 //-----------------------------------------------Home Routes------------------------------------------//
 Route::get('/', [HomeController::class, 'index'])->name('home');
 
 //-----------------------------------------------Dashboard For Students and Instructor Routes------------------------------------------//
+
 
 Route::controller(DashboardController::class)->middleware('auth:web')->group(function () {
     //  Dashboard Routes 
@@ -24,9 +27,7 @@ Route::controller(DashboardController::class)->middleware('auth:web')->group(fun
     Route::get('/user/become-instructor', 'becomeInstructor')->middleware('checkRole:user')->name('user.become-instructor');
     Route::put('/user/become-instructor/{id}', 'updateInstructor')->name('user.update-instructor');
 });
-
 //****************************  Update-Profile Routes *************************************//
-
 Route::controller(ProfileController::class)->middleware('auth:web')->group(function () {
     Route::get('/profile', 'index')->name('student.profile');
     Route::get('/instructor/profile', 'instructorProfile')->name('instructor.profile');
@@ -47,6 +48,9 @@ Route::group(['prefix' => 'laravel-filemanager', 'middleware' => ['web']], funct
 });
 
 Route::resource('course-page',CoursePageController::class);
+
+// Cart View 
+Route::get('/cart',[ CartController::class,'index'])->name('cart.index');
 
 
 //-----------------------------------------------Auth Routes------------------------------------------//

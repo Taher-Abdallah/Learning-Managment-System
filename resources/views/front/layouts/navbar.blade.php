@@ -165,18 +165,14 @@
             </ul>
 
             <div class="right_menu">
+                {{-- cart item  --}}
                 <div class="menu_search_btn">
                     <img src="{{ asset('user-assets') }}/images/search_icon.png" alt="Search" class="img-fluid">
                 </div>
                 <ul>
-                    <li>
-                        <a class="menu_signin" href="#">
-                            <span>
-                                <img src="{{ asset('user-assets') }}/images/cart_icon_black.png" alt="user" class="img-fluid">
-                            </span>
-                            <b>06</b>
-                        </a>
-                    </li>
+
+                    @livewire('cart.cart-count-icon')
+
                     @auth 
                     <li>
                         <a class="admin" href="{{ route((Auth::user()->role == 'instructor') ? 'instructor.dashboard' : 'user.dashboard') }}" >

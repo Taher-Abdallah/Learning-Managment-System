@@ -43,5 +43,17 @@ class Course extends Model
     public function category(){
         return $this->belongsTo(Category::class);
     }
+
+    public function carts()
+    {
+        return $this->hasMany(Cart::class);
+    }
     
+    public function calculatePrice()
+    {
+        if ($this->discount) {
+            return $this->price - $this->discount;
+        }
+        return $this->price;
+    }
 }

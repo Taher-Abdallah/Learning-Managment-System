@@ -1,11 +1,11 @@
 @extends('front.layouts.master')
 
 @push('meta')
-    <meta proberty="og:title" content="{{ $course->title }}">
-    <meta proberty="og:description" content="{{ $course->seo_description }}">
-    <meta proberty="og:url" content="{{ url()->current() }}">
-    <meta proberty="og:image" content="{{ $course->thumbnail }}">
-    <meta proberty="og:type" content="course">
+<meta proberty="og:title" content="{{ $course->title }}">
+<meta proberty="og:description" content="{{ $course->seo_description }}">
+<meta proberty="og:url" content="{{ url()->current() }}">
+<meta proberty="og:image" content="{{ $course->thumbnail }}">
+<meta proberty="og:type" content="course">
 @endpush
 @section('content')
 
@@ -97,7 +97,7 @@
                     </ul>
 
                     <div class="tab-content" id="pills-tabContent">
-                        {{-- course Overview  --}}
+                        {{-- course Overview --}}
                         <div class="tab-pane fade show active" id="pills-home" role="tabpanel"
                             aria-labelledby="pills-home-tab" tabindex="0">
                             <div class="wsus__courses_overview box_area">
@@ -133,8 +133,9 @@
                                                         <p>{{ $lesson->title }}</p>
 
                                                         @if($lesson->is_preview)
-                                                        <a href="{{ $lesson->file_path }}" class="right_text venobox vbox-item" 
-                                                            data-autoplay="true" data-vbtype="video">Preview</a>
+                                                        <a href="{{ $lesson->file_path }}"
+                                                            class="right_text venobox vbox-item" data-autoplay="true"
+                                                            data-vbtype="video">Preview</a>
                                                         @else
                                                         <span class="right_text">{{ $lesson->duration }} m</span>
                                                         @endif
@@ -148,7 +149,7 @@
                                     </div>
                                 </div>
                                 @empty
-                                    <p>No curriculum found for this course.</p>
+                                <p>No curriculum found for this course.</p>
                                 @endforelse
                             </div>
                         </div>
@@ -161,8 +162,8 @@
                                 <div class="row align-items-center">
                                     <div class="col-lg-4 col-md-6">
                                         <div class="wsus__courses_instructor_img">
-                                            <img src="{{ $course->instructor->image }}"
-                                                alt="Instructor" class="img-fluid" />
+                                            <img src="{{ $course->instructor->image }}" alt="Instructor"
+                                                class="img-fluid" />
                                         </div>
                                     </div>
                                     <div class="col-lg-8 col-md-6">
@@ -218,13 +219,16 @@
                                             </p>
                                             <ul class="link d-flex flex-wrap">
                                                 <li>
-                                                    <a href="{{ $course->instructor->x }}"><i class="fab fa-twitter"></i></a>
+                                                    <a href="{{ $course->instructor->x }}"><i
+                                                            class="fab fa-twitter"></i></a>
                                                 </li>
                                                 <li>
-                                                    <a href="{{ $course->instructor->facebook }}"><i class="fab fa-facebook-f"></i></a>
+                                                    <a href="{{ $course->instructor->facebook }}"><i
+                                                            class="fab fa-facebook-f"></i></a>
                                                 </li>
                                                 <li>
-                                                    <a href="{{ $course->instructor->linkedin }}"><i class="fab fa-linkedin-in"></i></a>
+                                                    <a href="{{ $course->instructor->linkedin }}"><i
+                                                            class="fab fa-linkedin-in"></i></a>
                                                 </li>
                                             </ul>
                                         </div>
@@ -403,19 +407,25 @@
             <div class="col-lg-4 col-md-8 wow fadeInRight">
                 <div class="wsus__courses_sidebar">
                     <div class="wsus__courses_sidebar_video">
-                        <img src="{{ $course->thumbnail }}" alt="Video"
-                            class="img-fluid" />
+                        <img src="{{ $course->thumbnail }}" alt="Video" class="img-fluid" />
 
-                            @if ($course->demo_video_source != null)
+                        @if ($course->demo_video_source != null)
                         <a class="play_btn venobox vbox-item" data-autoplay="true" data-vbtype="video"
-                            href="{{ $course->demo_video_source }}"> 
+                            href="{{ $course->demo_video_source }}">
                             <img src="{{ asset('user-assets') }}/images/play_icon_white.png" alt="Play"
                                 class="img-fluid" />
                         </a>
-                            @endif
+                        @endif
                     </div>
                     <h3 class="wsus__courses_sidebar_price">
-                        <del>${{ $course->price }}</del>${{ $course->discount}}
+                        @if ($course->discount)
+                        <del>${{ $course->price }}</del>
+                        {{-- course after discount make fn --}}
+                        ${{ $course->price - $course->discount }}
+                        @else
+                        ${{ $course->price }}
+                        @endif
+                        {{-- <del>${{ $course->price }}</del>${{ $course->discount}} --}}
                     </h3>
                     <div class="wsus__courses_sidebar_list_info">
                         <ul>
@@ -464,7 +474,7 @@
                     <div class="wsus__courses_sidebar_share_area">
                         <span>Share:</span>
                         <ul>
-                            <li class="ez-facebook" >
+                            <li class="ez-facebook">
                                 <a href="#"><i class="fab fa-facebook-f "></i></a>
                             </li>
                             <li class="ez-linkedin">
@@ -505,8 +515,7 @@
                     <div class="wsus__courses_sidebar_instructor">
                         <div class="image_area d-flex flex-wrap align-items-center">
                             <div class="img">
-                                <img src="{{ $course->instructor->image }}" alt="Instructor"
-                                    class="img-fluid" />
+                                <img src="{{ $course->instructor->image }}" alt="Instructor" class="img-fluid" />
                             </div>
                             <div class="text">
                                 <h3>{{ $course->instructor->name }}</h3>

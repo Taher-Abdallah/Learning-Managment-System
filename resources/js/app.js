@@ -9,3 +9,4 @@ Alpine.start();
 document.addEventListener("DOMContentLoaded", function() {
   ezShare.execute();
 });
+
