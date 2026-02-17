@@ -27,6 +27,7 @@ Route::controller(DashboardController::class)->middleware('auth:web')->group(fun
     Route::get('/user/become-instructor', 'becomeInstructor')->middleware('checkRole:user')->name('user.become-instructor');
     Route::put('/user/become-instructor/{id}', 'updateInstructor')->name('user.update-instructor');
 });
+
 //****************************  Update-Profile Routes *************************************//
 Route::controller(ProfileController::class)->middleware('auth:web')->group(function () {
     Route::get('/profile', 'index')->name('student.profile');
@@ -50,7 +51,9 @@ Route::group(['prefix' => 'laravel-filemanager', 'middleware' => ['web']], funct
 Route::resource('course-page',CoursePageController::class);
 
 // Cart View 
-Route::get('/cart',[ CartController::class,'index'])->name('cart.index');
+Route::middleware('auth:web')->group(function () {
+    Route::get('/cart',[ CartController::class,'index'])->name('cart.index');
+});
 
 
 //-----------------------------------------------Auth Routes------------------------------------------//

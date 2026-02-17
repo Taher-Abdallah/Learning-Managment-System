@@ -21,6 +21,9 @@ class AddToCart extends Component
         if ($this->existInCart()) {
             return;
         }
+        if (!Auth::check()) {
+            return redirect()->route('login');
+        }
         Cart::updateOrCreate(
             [
                 'user_id' => Auth::id(),
