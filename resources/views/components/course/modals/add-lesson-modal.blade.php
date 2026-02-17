@@ -25,7 +25,7 @@
                     <div class="col-lg-6 mb-3">
                         <label class="form-label">Lesson Type</label>
                         <select class="form-select" wire:model="lesson_type">
-                            <option value="" >Please Select</option>
+                            <option value="">Please Select</option>
                             <option value="lesson">Normal Lesson</option>
                             <option value="live">Live Class</option>
                         </select>
@@ -36,7 +36,7 @@
                         <label class="form-label">File Type</label>
                         <select class="form-select" wire:model="lesson_file_type">
                             <option value="">Please Select</option>
-                            @foreach (config('lesson.file_type') as $value=>$lesson)
+                            @foreach (config('lesson.file_type') as $value => $lesson)
                             <option value="{{ $value }}">{{ $lesson }}</option>
                             @endforeach
                         </select>
@@ -45,11 +45,11 @@
 
 
                     <div class="col-lg-6 mb-3">
-                        <div class="add_course_basic_info_imput" wire:ignore>
+                        <div class="add_course_basic_info_imput">
                             <label class="form-label">Storage <b>(optional)</b></label>
                             <select wire:model.live="lesson_video_storage" class="form-control" id="lesson_storage">
                                 <option value="">Please Select</option>
-                                @foreach (config('lesson.video_storage') as $value=>$storage)
+                                @foreach (config('lesson.video_storage') as $value => $storage)
                                 <option value="{{ $value }}">{{ $storage }}</option>
                                 @endforeach
                             </select>
@@ -58,38 +58,21 @@
                     </div>
 
 
-                    @if ($lesson_video_storage === 'upload')
-                    <div class="col-lg-6 mb-3" wire:key="lesson-upload-section">
-                        <div class="add_course_basic_info_imput">
-                            <label>Upload File</label>
-                            <div class="input-group" wire:ignore>
-                                <span class="input-group-btn">
-                                    <a id="lfm" data-input="thumbnail" data-preview="holder"
-                                        class="btn btn-primary text-white">
-                                        <i class="fa fa-file"></i> Choose File
-                                    </a>
-                                </span>
-                                <input id="thumbnail" class="form-control" type="text" name="file_path"
-                                    wire:model.blur="file_path" value="{{ $file_path }}">
-                            </div>
-                            <div id="holder" style="margin-top:15px;max-height:100px;">
-                            @if ($file_path)
-                                <img id="lesson_preview_img" src="{{ $file_path }}" style="height: 5rem;">
-                            @endif
-                            </div>
-                        </div>
-                    </div>
-                    @endif
+@if ($lesson_video_storage === 'upload')
+<div class="col-lg-6 mb-3">
+    <label>Upload File</label>
+    <input type="file" wire:model.live="file_path" class="form-control">
+    <x-error-validation field="file_path" />
+</div>
+@endif
 
-                    @if (in_array($lesson_video_storage, ['youtube', 'vimeo', 'external_link']))
-                    <div class="col-lg-6 mb-3" wire:key="lesson-link-section">
-                        <div class="add_course_basic_info_imput">
-                            <label>Video / Asset Link</label>
-                            <input type="text" class="form-control" wire:model.live="file_path"
-                                placeholder="Paste the link here">
-                        </div>
-                    </div>
-                    @endif
+@if (in_array($lesson_video_storage, ['youtube', 'vimeo', 'external_link']))
+<div class="col-lg-6 mb-3" wire:key="lesson-link-section">
+    <label>Video / Asset Link</label>
+    <input type="text" class="form-control" wire:model.live="file_link" placeholder="Paste the link here">
+    <x-error-validation field="file_link" />
+</div>
+@endif
 
                     <div class="col-lg-6 mb-3">
                         <label class="form-label">Duration (Optional)</label>
@@ -135,7 +118,7 @@
 </div>
 
 
-@push('scripts')
+{{-- @push('scripts')
 <script>
     function initLessonFileManager() {
         // تأكد إن الزرار موجود
@@ -178,5 +161,30 @@
     document.addEventListener('livewire:updated', function () {
         initLessonFileManager();
     });
+</script>
+@endpush --}}
+
+@push('scripts')
+<script>
+    $(document).ready(function() {
+    // تشغيل عند فتح الـ Modal بس
+    $('#modal-lesson').on('shown.bs.modal', function() {
+        // انتظار 200ms عشان الـ DOM يستقر
+        setTimeout(function() {
+            if ($('#lfm').length) {
+                $('#lfm').filemanager('file');
+                
+                // ربط الـ Livewire
+                $('#thumbnail').on('change', function() {
+                    let path = $(this).val();
+                    @this.set('file_path', path);
+                    
+                    // تحديث الـ preview
+                    $('#holder').html('<img src="' + path + '" style="height:5rem;">');
+                });
+            }
+        }, 200);
+    });
+});
 </script>
 @endpush

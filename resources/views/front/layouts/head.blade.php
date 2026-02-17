@@ -8,6 +8,7 @@
     <link rel="stylesheet" href="{{ asset('user-assets') }}/css/bootstrap.min.css">
     <link rel="stylesheet" href="{{ asset('user-assets') }}/css/animated_barfiller.css">
     <link rel="stylesheet" href="{{ asset('user-assets') }}/css/slick.css">
+    @stack('meta')
     <link rel="stylesheet" href="{{ asset('user-assets') }}/css/venobox.min.css">
     <link rel="stylesheet" href="{{ asset('user-assets') }}/css/scroll_button.css">
     <link rel="stylesheet" href="{{ asset('user-assets') }}/css/nice-select.css">
@@ -24,5 +25,7 @@
     <link rel=" stylesheet" href="{{ asset('user-assets') }}/css/spacing.css">
     <link rel="stylesheet" href="{{ asset('user-assets') }}/css/style.css">
     <link rel="stylesheet" href="{{ asset('user-assets') }}/css/responsive.css">
+    <link rel="stylesheet" href="{{ asset('vendor/laravel-filemanager/css/cropper.min.css') }}">
+    <link rel="stylesheet" href="{{ asset('vendor/laravel-filemanager/css/filemanager.css') }}">
     @livewireStyles
 </head>

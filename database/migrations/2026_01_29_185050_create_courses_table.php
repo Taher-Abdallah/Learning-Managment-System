@@ -13,7 +13,8 @@ return new class extends Migration
     {
         Schema::create('courses', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('instructor_id')->constrained('users');
+            $table->foreignId('instructor_id')->nullable()->constrained('users');
+            $table->foreignId('admin_id')->nullable()->constrained('admins');
             $table->foreignId('category_id')->nullable();
             $table->enum('course_type', ['course'])->default('course');
             $table->string('title');

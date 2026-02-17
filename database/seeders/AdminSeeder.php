@@ -13,10 +13,10 @@ class AdminSeeder extends Seeder
      */
     public function run(): void
     {
-        Admin::Create([
+        Admin::create([
             'name' => 'Taher Abdallah',
             'email' => 'taher@gmail.com',
-            'password' => bcrypt('12345678'),
+            'password' => bcrypt('password'),
         ]);
     }
 }

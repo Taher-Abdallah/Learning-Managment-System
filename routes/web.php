@@ -8,6 +8,7 @@ use App\Http\Controllers\Front\ProfileController;
 use App\Http\Controllers\Front\DashboardController;
 use App\Http\Controllers\Auth\SocialiteAuthController;
 use App\Http\Controllers\Front\CourseChapterController;
+use App\Http\Controllers\Front\CoursePageController;
 
 //-----------------------------------------------Home Routes------------------------------------------//
 Route::get('/', [HomeController::class, 'index'])->name('home');
@@ -36,7 +37,7 @@ Route::controller(ProfileController::class)->middleware('auth:web')->group(funct
 
 Route::middleware('auth:web')->prefix('instructor/dashboard')->name('instructor.')->group(function () {
     Route::resource('courses', CourseController::class)->except(['show']);
-    Route::post('courses-chapter/{id}', [CourseChapterController::class, 'store'])->name('courses-chapter.store');
+    // Route::post('courses-chapter/{id}', [CourseChapterController::class, 'store'])->name('courses-chapter.store');
 
 });
 
@@ -44,6 +45,8 @@ Route::middleware('auth:web')->prefix('instructor/dashboard')->name('instructor.
 Route::group(['prefix' => 'laravel-filemanager', 'middleware' => ['web']], function () {
     Lfm::routes();
 });
+
+Route::resource('course-page',CoursePageController::class);
 
 
 //-----------------------------------------------Auth Routes------------------------------------------//

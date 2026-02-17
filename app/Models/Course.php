@@ -2,13 +2,15 @@
 
 namespace App\Models;
 
+use App\Models\User;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
 use Spatie\Sluggable\HasSlug;
 use Spatie\Sluggable\SlugOptions;
-use Illuminate\Database\Eloquent\Model;
 
 class Course extends Model
 {
-    use HasSlug;
+    use HasSlug , HasFactory;
     protected $guarded=[];
 
     public function getSlugOptions(): SlugOptions
@@ -16,6 +18,30 @@ class Course extends Model
         return SlugOptions::create()
             ->generateSlugsFrom('title')
             ->saveSlugsTo('slug');
+    }
+
+    public function instructor(){
+        return $this->belongsTo(User::class,'instructor_id');
+    }
+
+    public function chapters(){
+        return $this->hasMany(CourseChapter::class,'course_id')->orderBy('order', 'asc');
+    }
+
+    public function lessons(){
+        return $this->hasMany(CourseChapterLesson::class , 'chapter_id')->orderBy('order', 'asc');
+    }
+
+    public function level(){
+        return $this->belongsTo(CourseLevel::class);
+    }
+
+    public function language(){
+        return $this->belongsTo(CourseLanguage::class);
+    }
+
+    public function category(){
+        return $this->belongsTo(Category::class);
     }
     
 }

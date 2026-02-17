@@ -41,6 +41,7 @@
     <!--main/custom js-->
     <script src="{{ asset('user-assets') }}/js/main.js"></script>
     <script src="/vendor/laravel-filemanager/js/stand-alone-button.js"></script>
+    <script src="{{ asset('vendor/laravel-filemanager/js/filemanager.js') }}"></script>
     @livewireScripts
 
     {{-- <script src="https://cdn.jsdelivr.net/gh/livewire/sortable@v1.x.x/dist/livewire-sortable.js"></script>

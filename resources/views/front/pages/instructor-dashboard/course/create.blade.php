@@ -50,7 +50,7 @@
                     </div>
 
                     <div class="wsus__dashboard_tab">
-                    @livewire('course.add-course',['course' => $course ?? null])
+                        @livewire('course.add-course',['course' => $course ?? null])
                     </div>
 
                 </div>
@@ -58,9 +58,6 @@
         </div>
     </div>
 </section>
-<!--===========================
-                                                DASHBOARD OVERVIEW END
-                                            ============================-->
 @endsection
 
 <script>
@@ -96,5 +93,3 @@
         // (بوستراب بيهندلها أوتوماتيك، بس إحنا ضيفنا wire:click فوق عشان نحدث الـ step جوه لايف واير)
     });
 </script> --}}
-
-

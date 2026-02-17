@@ -115,10 +115,10 @@
             </div>
             <ul class="navbar-nav m-auto">
                 <li class="nav-item">
-                    <a class="nav-link active" href="index.html">Home</a>
+                    <a class="nav-link active" href="{{ route('home') }}">Home</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" href="about.html">About Us</a>
+                    <a class="nav-link" href="{{ route('course-page.index') }}">Courses</a>
                 </li>
                 <li class="nav-item">
                     <a class="nav-link" href="#">Courses <i class="far fa-angle-down"></i></a>

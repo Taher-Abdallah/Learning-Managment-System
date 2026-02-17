@@ -27,13 +27,15 @@ new class extends Component {
 
     /* ========= Form Fields (Step 2) ========= */
     public $capacity, $duration, $category_id, $level_id, $language_id;
-    public $qna = false, $certificate = false,$others = false;
+    public $qna = false,
+        $certificate = false,
+        $others = false;
     /* ========= Form Fields (Step 3) ========= */
     public $chapter_title, $chapter_order;
     /* ========= Form Fields (Step 3 - Lessons) ========= */
     public $lesson_chapter_id; // محتاجين نعرف الدرس هيتبع أنهي شابتر
     public $lesson_title, $lesson_description, $lesson_video_storage, $lesson_file_type, $lesson_type;
-    public $file_path; // الرابط اللي جاي من الـ File Manager للدرس
+    public $file_path, $file_link, $finalFilePath; // الرابط اللي جاي من الـ File Manager للدرس
     public $order, $lesson_duration;
     public $is_preview = false,
         $lesson_downloadable = false,
@@ -121,11 +123,30 @@ new class extends Component {
             'lesson_type' => 'required|in:lesson,live',
             'lesson_file_type' => 'required|in:video,audio,pdf,image',
             'lesson_video_storage' => 'required|in:' . implode(',', array_keys(config('lesson.video_storage'))),
+            // 'file_path' => $this->lesson_video_storage === 'upload' ? 'required|file|max:51200' : 'nullable',
+            'file_link' => in_array($this->lesson_video_storage, ['youtube', 'vimeo', 'external_link']) ? 'required|url' : 'nullable',
             'lesson_duration' => 'nullable',
             'is_preview' => 'nullable|boolean',
             'lesson_downloadable' => 'nullable|boolean',
             'lesson_status' => 'nullable|boolean',
         ]);
+
+        $finalFilePath = null;
+
+        if ($this->lesson_video_storage === 'upload' && $this->file_path) {
+            if ($this->is_edit_mode) {
+                $oldLesson = CourseChapterLesson::find($this->selected_lesson_id);
+
+                if ($oldLesson && $oldLesson->file_path) {
+                    $this->deleteFile($oldLesson->file_path);
+                }
+            }
+            $finalFilePath = $this->uploadFile($this->file_path, 'Uploads/lessons');
+        }
+
+        if (in_array($this->lesson_video_storage, ['youtube', 'vimeo', 'external_link'])) {
+            $finalFilePath = $this->file_link;
+        }
 
         $data = [
             'title' => $this->lesson_title,
@@ -133,7 +154,7 @@ new class extends Component {
             'chapter_id' => $this->lesson_chapter_id,
             'course_id' => $this->course->id,
             'instructor_id' => auth()->id(),
-            'file_path' => $this->file_path,
+            'file_path' => $finalFilePath,
             'storage' => $this->lesson_video_storage,
             'file_type' => $this->lesson_file_type,
             'downloadable' => $this->lesson_downloadable ? 1 : 0,
@@ -151,16 +172,17 @@ new class extends Component {
             CourseChapterLesson::create($data);
         }
 
-        $this->reset(['lesson_title', 'lesson_description', 'lesson_type', 'lesson_file_type', 'lesson_video_storage', 'file_path', 'lesson_duration', 'lesson_chapter_id', 'selected_lesson_id', 'is_edit_mode']);
+        $this->reset(['lesson_title', 'lesson_description', 'lesson_type', 'lesson_file_type', 'lesson_video_storage', 'file_path', 'file_link', 'lesson_duration', 'lesson_chapter_id', 'selected_lesson_id', 'is_edit_mode']);
+
         $this->dispatch('close-modal');
-        if ($this->is_edit_mode) {
-            session()->flash('success', 'Lesson updated successfully!');
-        }
-        session()->flash('success', 'Lesson added successfully!');
-        $this->chapters = CourseChapter::where('course_id', $this->course->id)
-            ->where('instructor_id', auth()->id())
-            ->with('lessons')
-            ->get();
+
+        session()->flash('success', $this->is_edit_mode ? 'Lesson updated successfully!' : 'Lesson added successfully!');
+    }
+
+    public function updatedLessonVideoStorage()
+    {
+        $this->file_path = null;
+        $this->file_link = null;
     }
 
     protected $listeners = ['lessonsSorted', 'chaptersSorted'];
@@ -220,15 +242,27 @@ new class extends Component {
         session()->flash('success', 'Lesson Deleted successfully');
     }
 
+    public function cancel()
+    {
+        if ($this->course && $this->course->exists) {
+            $this->course->delete();
+        }
+
+        return redirect()->route('instructor.courses.index');
+    }
+
     public function mount($course = null)
     {
         if ($course) {
             $this->course = $course;
         } else {
-            $this->course = Course::firstOrCreate([
-                'instructor_id' => auth()->id(),
-                'status' => 'draft',
-            ]);
+            $this->course = Course::firstOrCreate(
+                [
+                    'instructor_id' => auth('web')->id(),
+                    'status' => 'draft',
+                ],
+                [],
+            );
         }
 
         $this->fill($this->course->only(['title', 'slug', 'seo_description', 'price', 'discount', 'description', 'capacity', 'duration', 'category_id', 'level_id', 'language_id', 'qna', 'certificate', 'others', 'demo_video_storage', 'demo_video_source']));
@@ -258,13 +292,8 @@ new class extends Component {
             'discount' => $this->discount,
             'description' => $this->description,
             'seo_description' => $this->seo_description,
+            'thumbnail' => $this->handleThumbnail(),
         ];
-
-        // if ($this->demo_video_storage === 'upload') {
-        //     $step['demo_video_source'] = $this->demo_video_source;
-        // }else{
-        //     $step['demo_video_source'] = $this->demo_video_source;
-        // }
 
         return $step;
     }
@@ -334,7 +363,6 @@ new class extends Component {
             ];
         }
 
-        // ⭐ مهم جداً Step 4 (Finish)
         if ($this->step === 4) {
             return [
                 'status' => 'required|in:draft,pending,active,rejected',

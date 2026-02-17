@@ -127,7 +127,8 @@
                     <label>Description</label>
                     <textarea rows="6" wire:model="description" placeholder="Description"></textarea>
                     <x-error-validation field="description" />
-                    <button type="submit" class="common_btn mt_20">Next Step</button>
+                    <button wire:click="cancel" type="button" class="common_btn mt_20" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="common_btn mt_20" style="float:right;">Next Step</button>
                 </div>
             </div>
         </div>

@@ -128,21 +128,28 @@
                                                     </span>
                                                     @endif
                                                 </td>
-                                                <td class="action">
-                                                    <a class="edit"
-                                                        href="{{ route('instructor.courses.edit', $course->id) }}"><i
-                                                            class="far fa-edit"></i></a>
 
-                                                    <form
-                                                        action="{{ route('instructor.courses.destroy', $course->id) }}"
-                                                        method="POST">
-                                                        @csrf
-                                                        @method('DELETE')
-                                                        <button type="submit" class="del" onclick="return confirm('Are you sure?')"
-                                                            ><i
-                                                                class="fas fa-trash-alt"></i></button>
-                                                    </form>
-                                                    
+                                                <td class="action">
+                                                    <div style="display:flex; gap:10px; align-items:center;">
+
+                                                        <a class="edit"
+                                                            href="{{ route('instructor.courses.edit', $course->id) }}">
+                                                            <i class="far fa-edit"></i>
+                                                        </a>
+
+                                                        <form
+                                                            action="{{ route('instructor.courses.destroy', $course->id) }}"
+                                                            method="POST" style="margin:0;">
+                                                            @csrf
+                                                            @method('DELETE')
+
+                                                            <button type="submit" class="del"
+                                                                onclick="return confirm('Are you sure?')">
+                                                                <i class="fas fa-trash-alt"></i>
+                                                            </button>
+                                                        </form>
+
+                                                    </div>
                                                 </td>
                                             </tr>
                                             @empty

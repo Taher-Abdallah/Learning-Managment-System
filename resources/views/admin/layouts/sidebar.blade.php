@@ -285,6 +285,10 @@
                                         <a class="dropdown-item" href="{{ route('admin.course-level.index') }}">
                                             Course Level
                                         </a>
+
+                                        <a class="dropdown-item" href="{{ route('admin.courses.index') }}">
+                                            Course Module
+                                        </a>
                                     
                                     </div>
 

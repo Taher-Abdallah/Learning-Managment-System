@@ -14,6 +14,7 @@ use App\Http\Controllers\Admin\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\Admin\Auth\EmailVerificationPromptController;
 use App\Http\Controllers\Admin\Auth\EmailVerificationNotificationController;
 use App\Http\Controllers\Admin\CategoryController;
+use App\Http\Controllers\Admin\CourseController;
 use App\Http\Controllers\Admin\CourseLevelController;
 use App\Http\Controllers\Admin\SubCategoryController;
 
@@ -90,6 +91,8 @@ Route::middleware('auth:admin')->prefix('admin')->name('admin.')->group(function
         //######################### Course Category Routes ############################
         Route::resource('categories', CategoryController::class);
         Route::get('categories/{category}/sub-categories', [SubCategoryController::class, 'index'])->name('sub-categories.index');
+
+        Route::resource('courses',CourseController::class);
 
 
 

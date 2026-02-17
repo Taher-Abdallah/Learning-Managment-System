@@ -3,10 +3,12 @@
 namespace App\Traits;
 
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Storage;
+use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
 
 Trait FileUpload
 {
-    public function uploadFile(UploadedFile $file, $directory = 'uploads'): string
+    public function uploadFile(UploadedFile|TemporaryUploadedFile $file, $directory = 'uploads'): string
     {
         // بنحدد اسم الملف
         $fileName = 'LMS-' . time() . '.' . $file->getClientOriginalExtension();
@@ -23,8 +25,12 @@ Trait FileUpload
     {
         if (!$path) return;
 
-        if (file_exists(public_path($path)) && is_file(public_path($path))) {
-            unlink(public_path($path));
+        // نحول /storage/uploads/file.jpg
+        // إلى uploads/file.jpg
+        $cleanPath = str_replace('/storage/', '', $path);
+
+        if (Storage::disk('public')->exists($cleanPath)) {
+            Storage::disk('public')->delete($cleanPath);
         }
     }
 }

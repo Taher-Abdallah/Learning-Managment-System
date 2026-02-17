@@ -11,7 +11,18 @@ class CourseController extends Controller
     
     public function index()
     {
-        $courses=Course::latest()->paginate(5);
+        $query = Course::latest();
+
+        if (auth()->check()) {
+            $query->where('instructor_id', auth()->id());
+        }
+
+        if (auth('admin')->check()) {
+            $query->orWhere('admin_id', auth('admin')->id());
+        }
+
+        $courses = $query->paginate(5);
+
         return view('front.pages.instructor-dashboard.course.index',compact('courses'));
     }
 
