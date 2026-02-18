@@ -8,8 +8,10 @@ use App\Http\Controllers\Front\ProfileController;
 use App\Http\Controllers\Front\DashboardController;
 use App\Http\Controllers\Auth\SocialiteAuthController;
 use App\Http\Controllers\Front\CartController;
+use App\Http\Controllers\Front\CheckoutController;
 use App\Http\Controllers\Front\CourseChapterController;
 use App\Http\Controllers\Front\CoursePageController;
+use App\Http\Controllers\Front\PaymentController;
 use App\Models\Cart;
 
 //-----------------------------------------------Home Routes------------------------------------------//
@@ -53,8 +55,12 @@ Route::resource('course-page',CoursePageController::class);
 // Cart View 
 Route::middleware('auth:web')->group(function () {
     Route::get('/cart',[ CartController::class,'index'])->name('cart.index');
+    Route::get('/checkout',CheckoutController::class)->name('checkout');
 });
 
+Route::get('paybal/payment', [PaymentController::class, 'payWithPaypal'])->name('paypal.payment');
+Route::get('paypal/success', [PaymentController::class, 'paybalSuccess'])->name('paypal.success');
+Route::get('paypal/cancel', [PaymentController::class, 'paybalCancel'])->name('paypal.cancel');
 
 //-----------------------------------------------Auth Routes------------------------------------------//
 Route::name('socialite.')->group(function () {

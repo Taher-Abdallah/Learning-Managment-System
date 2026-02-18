@@ -66,7 +66,7 @@
                         <h6>Shipping Address</h6>
                         <p>2801 Lafayette Blvd, Norfolk, Vermont 23509, united state</p>
                         <h5>Subtotal<span>${{ number_format($total, 2)  }}</span></h5>
-                        <a href="checkout.html" class="common_btn">proceed checkout</a>
+                        <a href="{{ route('checkout') }}" class="common_btn">proceed checkout</a>
                     </div>
                 </div>
             </div>

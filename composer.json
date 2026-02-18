@@ -17,6 +17,7 @@
         "livewire/livewire": "^4.1",
         "php-flasher/flasher-laravel": "^2.4",
         "spatie/laravel-sluggable": "^3.7",
+        "srmklive/paypal": "~3.0",
         "unisharp/laravel-filemanager": "^2.12"
     },
     "require-dev": {
