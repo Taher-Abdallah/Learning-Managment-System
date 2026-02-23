@@ -1,22 +1,23 @@
 <?php
 
-use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\Admin\DashboardController;
-use App\Http\Controllers\Admin\Auth\PasswordController;
-use App\Http\Controllers\Admin\CourseLanguageController;
-use App\Http\Controllers\Admin\Auth\NewPasswordController;
-use App\Http\Controllers\Admin\Auth\VerifyEmailController;
-use App\Http\Controllers\Admin\InstructorRequestController;
-use App\Http\Controllers\Admin\Auth\RegisteredUserController;
-use App\Http\Controllers\Admin\Auth\PasswordResetLinkController;
-use App\Http\Controllers\Admin\Auth\ConfirmablePasswordController;
 use App\Http\Controllers\Admin\Auth\AuthenticatedSessionController;
-use App\Http\Controllers\Admin\Auth\EmailVerificationPromptController;
+use App\Http\Controllers\Admin\Auth\ConfirmablePasswordController;
 use App\Http\Controllers\Admin\Auth\EmailVerificationNotificationController;
+use App\Http\Controllers\Admin\Auth\EmailVerificationPromptController;
+use App\Http\Controllers\Admin\Auth\NewPasswordController;
+use App\Http\Controllers\Admin\Auth\PasswordController;
+use App\Http\Controllers\Admin\Auth\PasswordResetLinkController;
+use App\Http\Controllers\Admin\Auth\RegisteredUserController;
+use App\Http\Controllers\Admin\Auth\VerifyEmailController;
 use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\CourseController;
+use App\Http\Controllers\Admin\CourseLanguageController;
 use App\Http\Controllers\Admin\CourseLevelController;
+use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\InstructorRequestController;
+use App\Http\Controllers\Admin\PaymentSettingController;
 use App\Http\Controllers\Admin\SubCategoryController;
+use Illuminate\Support\Facades\Route;
 
 Route::name('admin.')->prefix('admin')->group(function () {
     
@@ -92,7 +93,12 @@ Route::middleware('auth:admin')->prefix('admin')->name('admin.')->group(function
         Route::resource('categories', CategoryController::class);
         Route::get('categories/{category}/sub-categories', [SubCategoryController::class, 'index'])->name('sub-categories.index');
 
+        //######################### Course Routes ############################
         Route::resource('courses',CourseController::class);
+
+        Route::get('payment-settings', [PaymentSettingController::class, 'index'])->name('payment-settings.index');
+        Route::put('payment-settings/update', [PaymentSettingController::class, 'update'])->name('payment-settings.update');
+        Route::put('stripe-settings/update', [PaymentSettingController::class, 'updateStripe'])->name('stripe-settings.update');
 
 
 

@@ -43,7 +43,7 @@
                             </div>
                             {{-- stripe --}}
                             <div class="col-xl-3 col-6 col-md-4 wow fadeInUp">
-                                <a href="#" class="payment_mathod" data-bs-toggle="modal" data-bs-target="#exampleModal">
+                                <a href="{{ route('stripe.payment') }}" class="payment_mathod" >
                                     <img src="{{ asset('user-assets') }}/images/payment_4.png" alt="payment" class="img-fluid w-100" />
                                 </a>
                             </div>

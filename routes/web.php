@@ -62,6 +62,11 @@ Route::get('paybal/payment', [PaymentController::class, 'payWithPaypal'])->name(
 Route::get('paypal/success', [PaymentController::class, 'paybalSuccess'])->name('paypal.success');
 Route::get('paypal/cancel', [PaymentController::class, 'paybalCancel'])->name('paypal.cancel');
 
+// stripe 
+Route::get('stripe/payment', [PaymentController::class, 'payWithStripe'])->name('stripe.payment');
+Route::get('stripe/success', [PaymentController::class, 'stripeSuccess'])->name('stripe.success');
+Route::get('stripe/cancel', [PaymentController::class, 'stripeCancel'])->name('stripe.cancel');
+
 //-----------------------------------------------Auth Routes------------------------------------------//
 Route::name('socialite.')->group(function () {
     Route::get('/login/{provider}', [SocialiteAuthController::class, 'redirect'])->name('redirect');
