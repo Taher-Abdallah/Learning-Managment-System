@@ -15,6 +15,7 @@ use App\Http\Controllers\Admin\CourseLanguageController;
 use App\Http\Controllers\Admin\CourseLevelController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\InstructorRequestController;
+use App\Http\Controllers\Admin\OrderController;
 use App\Http\Controllers\Admin\PaymentSettingController;
 use App\Http\Controllers\Admin\SubCategoryController;
 use Illuminate\Support\Facades\Route;
@@ -99,6 +100,13 @@ Route::middleware('auth:admin')->prefix('admin')->name('admin.')->group(function
         Route::get('payment-settings', [PaymentSettingController::class, 'index'])->name('payment-settings.index');
         Route::put('payment-settings/update', [PaymentSettingController::class, 'update'])->name('payment-settings.update');
         Route::put('stripe-settings/update', [PaymentSettingController::class, 'updateStripe'])->name('stripe-settings.update');
+
+        // Order Routes 
+        Route::prefix('orders')->name('orders.')->group(function () {
+            Route::get('/', [OrderController::class, 'index'])->name('index');
+            Route::get('/{order}/show', [OrderController::class, 'show'])->name('show');
+        });
+
 
 
 
