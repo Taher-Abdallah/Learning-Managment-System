@@ -17,6 +17,7 @@ use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\InstructorRequestController;
 use App\Http\Controllers\Admin\OrderController;
 use App\Http\Controllers\Admin\PaymentSettingController;
+use App\Http\Controllers\Admin\SettingController;
 use App\Http\Controllers\Admin\SubCategoryController;
 use Illuminate\Support\Facades\Route;
 
@@ -107,6 +108,11 @@ Route::middleware('auth:admin')->prefix('admin')->name('admin.')->group(function
             Route::get('/{order}/show', [OrderController::class, 'show'])->name('show');
         });
 
+        //Settings Routes
+        Route::prefix('settings')->name('settings.')->group(function () {
+            Route::get('/', [SettingController::class, 'index'])->name('index');
+            Route::put('/update', [SettingController::class, 'update'])->name('update');
+        });
 
 
 
