@@ -30,6 +30,7 @@ return new class extends Migration
             $table->string('website')->nullable();
             $table->enum('login_as', ['instructor', 'user'])->nullable();
             $table->enum('approve_status', ['pending', 'approved', 'rejected'])->default('pending');
+            $table->double('wallet')->default(0);
             $table->timestamp('email_verified_at')->nullable();
             $table->string('password');
             $table->rememberToken();

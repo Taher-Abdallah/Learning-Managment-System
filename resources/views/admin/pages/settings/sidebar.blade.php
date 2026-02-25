@@ -2,10 +2,8 @@
     <div class="card-body">
         <h4 class="subheader">Business settings</h4>
         <div class="list-group list-group-transparent">
-            <a href="./settings.html" class="list-group-item list-group-item-action d-flex align-items-center active">My
-                Account</a>
-            <a href="#" class="list-group-item list-group-item-action d-flex align-items-center">My
-                Notifications</a>
+            <a href="{{ route('admin.settings.index') }}" class="list-group-item list-group-item-action d-flex align-items-center @if(Route::currentRouteName() == 'admin.settings.index') active @endif ">Website Setting</a>
+            <a href="{{ route('admin.settings.instructor-commission.index') }}" class="list-group-item list-group-item-action d-flex align-items-center @if(Route::currentRouteName() == 'admin.settings.instructor-commission.index') active @endif">Comission Settings</a>
             <a href="#" class="list-group-item list-group-item-action d-flex align-items-center">Connected Apps</a>
             <a href="./settings-plan.html"
                 class="list-group-item list-group-item-action d-flex align-items-center">Plans</a>

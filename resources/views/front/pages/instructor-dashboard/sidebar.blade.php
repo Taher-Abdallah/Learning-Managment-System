@@ -41,7 +41,7 @@
                                 </a>
                             </li>
                             <li>
-                                <a href="dashboard_review.html">
+                                <a href="">
                                     <div class="img">
                                         <img src="{{ asset('user-assets') }}/images/dash_icon_4.png" alt="icon"
                                             class="img-fluid w-100">
@@ -50,7 +50,7 @@
                                 </a>
                             </li>
                             <li>
-                                <a href="dashboard_order.html">
+                                <a href="{{ Route('instructor.orders') }}">
                                     <div class="img">
                                         <img src="{{ asset('user-assets') }}/images/dash_icon_5.png" alt="icon"
                                             class="img-fluid w-100">

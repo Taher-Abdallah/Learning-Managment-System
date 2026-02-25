@@ -112,6 +112,9 @@ Route::middleware('auth:admin')->prefix('admin')->name('admin.')->group(function
         Route::prefix('settings')->name('settings.')->group(function () {
             Route::get('/', [SettingController::class, 'index'])->name('index');
             Route::put('/update', [SettingController::class, 'update'])->name('update');
+
+            Route::get('/instrctor-commission', [SettingController::class, 'instructorCommission'])->name('instructor-commission.index');
+            Route::put('/instrctor-commission/update', [SettingController::class, 'updateInstructorCommission'])->name('instructor-commission.update');
         });
 
 

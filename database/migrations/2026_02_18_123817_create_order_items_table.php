@@ -17,6 +17,7 @@ return new class extends Migration
             $table->foreignId('course_id')->constrained('courses');
             $table->integer('quantity')->default(1);
             $table->double('price', 8, 2);
+            $table->double('comission_rate')->nullable();
             $table->enum('item_type', ['course'])->default('course');
             $table->timestamps();
         });

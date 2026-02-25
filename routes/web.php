@@ -11,6 +11,7 @@ use App\Http\Controllers\Front\CartController;
 use App\Http\Controllers\Front\CheckoutController;
 use App\Http\Controllers\Front\CourseChapterController;
 use App\Http\Controllers\Front\CoursePageController;
+use App\Http\Controllers\Front\OrderController;
 use App\Http\Controllers\Front\PaymentController;
 use App\Models\Cart;
 
@@ -41,37 +42,40 @@ Route::controller(ProfileController::class)->middleware('auth:web')->group(funct
 
 Route::middleware('auth:web')->prefix('instructor/dashboard')->name('instructor.')->group(function () {
     Route::resource('courses', CourseController::class)->except(['show']);
-    // Route::post('courses-chapter/{id}', [CourseChapterController::class, 'store'])->name('courses-chapter.store');
-
 });
 
+Route::get('/instructor/dashboard/orders',[OrderController::class,'index'])->name('instructor.orders');
 
 Route::group(['prefix' => 'laravel-filemanager', 'middleware' => ['web']], function () {
     Lfm::routes();
 });
 
-Route::resource('course-page',CoursePageController::class);
+Route::resource('course-page', CoursePageController::class);
 
 // Cart View 
 Route::middleware('auth:web')->group(function () {
-    Route::get('/cart',[ CartController::class,'index'])->name('cart.index');
-    Route::get('/checkout',CheckoutController::class)->name('checkout');
+    Route::get('/cart', [CartController::class, 'index'])->name('cart.index');
+    Route::get('/checkout', CheckoutController::class)->name('checkout');
 });
 
-Route::get('paybal/payment', [PaymentController::class, 'payWithPaypal'])->name('paypal.payment');
-Route::get('paypal/success', [PaymentController::class, 'paybalSuccess'])->name('paypal.success');
-Route::get('paypal/cancel', [PaymentController::class, 'paybalCancel'])->name('paypal.cancel');
+Route::prefix('paybal')->name('paypal.')->group(function () {
+    Route::get('payment', [PaymentController::class, 'payWithPaypal'])->name('payment');
+    Route::get('success', [PaymentController::class, 'paybalSuccess'])->name('success');
+    Route::get('cancel', [PaymentController::class, 'paybalCancel'])->name('cancel');
+});
+
 
 // stripe 
-Route::get('stripe/payment', [PaymentController::class, 'payWithStripe'])->name('stripe.payment');
-Route::get('stripe/success', [PaymentController::class, 'stripeSuccess'])->name('stripe.success');
-Route::get('stripe/cancel', [PaymentController::class, 'stripeCancel'])->name('stripe.cancel');
+Route::prefix('stripe')->name('stripe.')->group(function () {
+    Route::get('payment', [PaymentController::class, 'payWithStripe'])->name('payment');
+    Route::get('success', [PaymentController::class, 'stripeSuccess'])->name('success');
+    Route::get('cancel', [PaymentController::class, 'stripeCancel'])->name('cancel');
+});
 
 //-----------------------------------------------Auth Routes------------------------------------------//
 Route::name('socialite.')->group(function () {
     Route::get('/login/{provider}', [SocialiteAuthController::class, 'redirect'])->name('redirect');
     Route::get('/login/{provider}/callback', [SocialiteAuthController::class, 'callback'])->name('callback');
 });
-require __DIR__.'/auth.php';
-require __DIR__.'/admin.php';
-
+require __DIR__ . '/auth.php';
+require __DIR__ . '/admin.php';

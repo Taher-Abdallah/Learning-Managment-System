@@ -2,6 +2,7 @@
 
 namespace App\service;
 
+use App\Helpers\GlobalHelpers;
 use App\Models\Cart;
 use App\Models\Enrollment;
 use App\Models\Order;
@@ -33,7 +34,8 @@ class OrderService
                 OrderItem::create([
                     'order_id' => $order->id,
                     'course_id' => $item->course_id,
-                    'price' => $item->course->price,
+                    'price' => $item->course->discount ? $item->course->price - $item->course->discount : $item->course->price,
+                    'comission_rate'=> config('settings.instructor_commission'),
                 ]);
 
                 Enrollment::create([
@@ -41,6 +43,11 @@ class OrderService
                     'course_id' => $item->course_id,
                     'instructor_id' => $item->course->instructor_id,
                 ]);
+
+                // add comission to instructor
+                $instructor = $item->course->instructor;
+                $comission = GlobalHelpers::calculateCommission($item->course->discount ? $item->course->price - $item->course->discount : $item->course->price, config('settings.instructor_commission'));
+                $instructor->increment('wallet', $comission);
             }
 
             $cart->delete();

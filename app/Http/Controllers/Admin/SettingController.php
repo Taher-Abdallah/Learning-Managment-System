@@ -29,4 +29,23 @@ class SettingController extends Controller
         return redirect()->back()->with('success', 'Settings updated successfully.');
 
     }
+
+    public function instructorCommission()
+    {
+        return view('admin.pages.settings.commission-setting');
+    }
+
+    public function updateInstructorCommission(Request $request)
+    {
+        $validated = $request->validate([
+            'instructor_commission' => 'required|numeric',
+        ]);
+
+        Setting::updateOrCreate(
+            ['key' => 'instructor_commission'],
+            ['value' => $validated['instructor_commission']]
+        );
+        Cache::forget('settings');
+        return redirect()->back()->with('success', 'Settings updated successfully.');
+    }
 }
