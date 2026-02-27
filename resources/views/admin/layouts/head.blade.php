@@ -4,6 +4,7 @@
     <meta http-equiv="X-UA-Compatible" content="ie=edge" />
     <title>Dashboard - Tabler - Premium and Open Source dashboard template with responsive and high quality UI.</title>
     <!-- CSS files -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
     <link href="{{ asset('admin-assets') }}/css/tabler.min.css?1692870487" rel="stylesheet" />
     <link href="{{ asset('admin-assets') }}/css/tabler-flags.min.css?1692870487" rel="stylesheet" />
     <link href="{{ asset('admin-assets') }}/css/tabler-payments.min.css?1692870487" rel="stylesheet" />

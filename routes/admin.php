@@ -18,6 +18,7 @@ use App\Http\Controllers\Admin\InstructorRequestController;
 use App\Http\Controllers\Admin\OrderController;
 use App\Http\Controllers\Admin\PaymentSettingController;
 use App\Http\Controllers\Admin\PayoutGatewayController;
+use App\Http\Controllers\Admin\PayoutRequestController;
 use App\Http\Controllers\Admin\SettingController;
 use App\Http\Controllers\Admin\SubCategoryController;
 use Illuminate\Support\Facades\Route;
@@ -120,6 +121,13 @@ Route::middleware('auth:admin')->prefix('admin')->name('admin.')->group(function
 
         // payout settings routes
         Route::resource('payout-settings', PayoutGatewayController::class);
+
+        // Payout Request Routes
+
+
+        Route::get('/payout-request', [PayoutRequestController::class, 'index'])->name('payout-request.index');
+        Route::get('/payout-request/show/{withdraw}', [PayoutRequestController::class, 'show'])->name('payout-request.show');
+        Route::put('/payout-request/update-status/{withdraw}', [PayoutRequestController::class, 'update'])->name('payout-request.update');
 
 
 
