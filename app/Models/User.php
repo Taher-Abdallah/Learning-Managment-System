@@ -75,4 +75,7 @@ class User extends Authenticatable
         return $this->hasMany(Order::class,'buyer_id');
     }
 
+    public function gatewayInfo(){
+        return $this->hasOne(InstructorPayoutInformation::class,'instructor_id');
+    }
 }

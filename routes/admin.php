@@ -17,6 +17,7 @@ use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\InstructorRequestController;
 use App\Http\Controllers\Admin\OrderController;
 use App\Http\Controllers\Admin\PaymentSettingController;
+use App\Http\Controllers\Admin\PayoutGatewayController;
 use App\Http\Controllers\Admin\SettingController;
 use App\Http\Controllers\Admin\SubCategoryController;
 use Illuminate\Support\Facades\Route;
@@ -116,6 +117,9 @@ Route::middleware('auth:admin')->prefix('admin')->name('admin.')->group(function
             Route::get('/instrctor-commission', [SettingController::class, 'instructorCommission'])->name('instructor-commission.index');
             Route::put('/instrctor-commission/update', [SettingController::class, 'updateInstructorCommission'])->name('instructor-commission.update');
         });
+
+        // payout settings routes
+        Route::resource('payout-settings', PayoutGatewayController::class);
 
 
 

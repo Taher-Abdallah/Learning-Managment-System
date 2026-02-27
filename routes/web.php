@@ -13,6 +13,7 @@ use App\Http\Controllers\Front\CourseChapterController;
 use App\Http\Controllers\Front\CoursePageController;
 use App\Http\Controllers\Front\OrderController;
 use App\Http\Controllers\Front\PaymentController;
+use App\Http\Controllers\Front\WithdrawController;
 use App\Models\Cart;
 
 //-----------------------------------------------Home Routes------------------------------------------//
@@ -38,21 +39,32 @@ Route::controller(ProfileController::class)->middleware('auth:web')->group(funct
     Route::put('/profile/update/{id}', 'update')->name('student.update');
     Route::put('/user/profile/update-password/{id}', 'updatePassword')->name('student.update-password');
     Route::put('/user/profile/update-social/{id}', 'updateSocial')->name('student.update-social');
+    Route::put('/instructor/profile/update-payout/{id}', 'updatePayout')->name('instructor.update-payout');
 });
 
+// create course routes 
 Route::middleware('auth:web')->prefix('instructor/dashboard')->name('instructor.')->group(function () {
     Route::resource('courses', CourseController::class)->except(['show']);
 });
+//****************************  Order Routes *************************************//
 
 Route::get('/instructor/dashboard/orders',[OrderController::class,'index'])->name('instructor.orders');
+
+//****************************  withdraw Routes *************************************//
+Route::get('/instructor/dashboard/withdraw',[WithdrawController::class,'index'])->name('instructor.withdraw');
+Route::get('/instructor/dashboard/withdraw/create',[WithdrawController::class,'create'])->name('instructor.withdraw.create');
+Route::post('/instructor/dashboard/withdraw/store',[WithdrawController::class,'store'])->name('instructor.withdraw.store');
+
 
 Route::group(['prefix' => 'laravel-filemanager', 'middleware' => ['web']], function () {
     Lfm::routes();
 });
 
+//****************************  Show the courses page in website Routes *************************************//
+
 Route::resource('course-page', CoursePageController::class);
 
-// Cart View 
+//****************************  Cart Routes *************************************//
 Route::middleware('auth:web')->group(function () {
     Route::get('/cart', [CartController::class, 'index'])->name('cart.index');
     Route::get('/checkout', CheckoutController::class)->name('checkout');
@@ -71,6 +83,7 @@ Route::prefix('stripe')->name('stripe.')->group(function () {
     Route::get('success', [PaymentController::class, 'stripeSuccess'])->name('success');
     Route::get('cancel', [PaymentController::class, 'stripeCancel'])->name('cancel');
 });
+
 
 //-----------------------------------------------Auth Routes------------------------------------------//
 Route::name('socialite.')->group(function () {

@@ -9,6 +9,9 @@ use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\Rules\Password;
 use App\Http\Requests\ProfileUpdateRequest;
 use App\Http\Requests\ProfileUpdateSocialRequest;
+use App\Models\InstructorPayoutInformation;
+use App\Models\PayoutGateway;
+use Stripe\Payout;
 
 class ProfileController extends Controller
 {
@@ -20,7 +23,8 @@ class ProfileController extends Controller
 
     public function instructorProfile()
     {
-        return view('front.pages.instructor-dashboard.instructor-profile.index');
+        $gateways=PayoutGateway::where('status',1)->get();
+        return view('front.pages.instructor-dashboard.instructor-profile.index',compact('gateways'));
     }
 
     public function update(ProfileUpdateRequest $request)
@@ -46,6 +50,17 @@ class ProfileController extends Controller
 
     }
 
+    public function updatePayout(Request $request){
+        InstructorPayoutInformation::updateOrCreate(
+            ['instructor_id' => auth()->id()],
+            [
+                'gateway'     => $request->gateway,
+                'information' => $request->information,
+            ]
+        );
+        return back()->with('success', 'Payout Updated Successfully');
+    }
+    
     public function updatePassword(Request $request)
     {
        $request->validate([
@@ -65,6 +80,7 @@ class ProfileController extends Controller
     public function updateSocial(ProfileUpdateSocialRequest $request)
     {
         $data= $request->validated();
+        dd($data);
         $user = auth()->user();
         $user->update($data);
         return back()->with('success', 'Social Media Updated Successfully');

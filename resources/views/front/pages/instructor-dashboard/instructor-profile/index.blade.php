@@ -125,17 +125,63 @@
                             </div>
                         </form>
                     </div>
+
+
+                    <div class="wsus__dashboard_contant">
+                        <div class="wsus__dashboard_contant_top d-flex flex-wrap justify-content-between">
+                            <div class="wsus__dashboard_heading">
+                                <h5>Update Your Payment Gateway</h5>
+                                <p>Add your Payment</p>
+                            </div>
+                        </div>
+                         {{-- Instructor payment gateway  --}}
+                        <form action="{{ route('instructor.update-payout', auth()->user()->id) }}" method="POST" class="wsus__dashboard_profile_update">
+                            @csrf
+                            @method('PUT')
+                            <div class="row">
+                                <div class="col-md-12">
+                                        <div class="wsus__dashboard_profile_update_info mb-3">
+                                            @foreach($gateways as $gateway)
+                                            <span class="d-none gateway-{{ $gateway->id }}"> {!! $gateway->description !!} </span>
+                                            @endforeach 
+
+                                            <label class="form-label">Payment Gateway</label>
+                                            <select name="gateway" class="form-select gateway">
+                                                <option value="">Select</option>
+                                                @foreach($gateways as $gateway)
+                                                    <option value="{{ $gateway->name }}" data-id="{{ $gateway->id }}" 
+                                                        @selected(auth()->user()->gatewayInfo->gateway == $gateway->name)>{{ $gateway->name }}</option>
+                                                @endforeach
+                                            </select>
+                                            <x-error-validation field="gateway" class="invalid-feedback"></x-error-validation>
+                                        </div>
+                                </div>
+
+                                <div class="col-md-12">
+                                    <div class="wsus__dashboard_profile_update_info mb-3">
+                                        <label class="form-label">Gateway Description</label>
+                                        <textarea name="information" class="form-control gateway_descreption" rows="5"
+                                         placeholder="Enter your account details here...">{{ auth()->user()->gatewayInfo->information }}</textarea>
+                                        <x-error-validation field="information" class="invalid-feedback"></x-error-validation>
+                                    </div>
+                                </div>
+                                <div class="col-xl-12">
+                                    <div class="wsus__dashboard_profile_update_btn">
+                                        <button type="submit" class="common_btn">Update Payout</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+
+
                     <div class="wsus__dashboard_contant">
                         <div class="wsus__dashboard_contant_top d-flex flex-wrap justify-content-between">
                             <div class="wsus__dashboard_heading">
                                 <h5>Update Your Email/Password</h5>
                                 <p>Add your new email or password here to update.</p>
                             </div>
-
                         </div>
-
-
-
                          {{-- password reset  --}}
                         <form action="{{ route('student.update-password', auth()->user()->id) }}" method="POST" class="wsus__dashboard_profile_update">
                             @csrf
@@ -176,6 +222,8 @@
                             </div>
                         </form>
                     </div>
+
+                    
                     <div class="wsus__dashboard_contant">
                         <div class="wsus__dashboard_contant_top d-flex flex-wrap justify-content-between">
                             <div class="wsus__dashboard_heading">
@@ -267,3 +315,16 @@
 </script>
 
 @endsection
+
+@push('scripts')
+    <script>
+        $(document).ready(function() {
+            $('.gateway').on('change', function() {
+
+                let id=$(this).find(':selected').data('id');
+
+                $('.gateway_descreption').attr('placeholder',$('.gateway-' + id).html());
+            });
+        });
+    </script>
+@endpush
