@@ -260,6 +260,7 @@ new class extends Component {
                 [
                     'instructor_id' => auth('web')->id(),
                     'status' => 'draft',
+                    
                 ],
                 [],
             );

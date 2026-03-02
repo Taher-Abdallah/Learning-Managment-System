@@ -11,6 +11,7 @@ use App\Http\Controllers\Front\CartController;
 use App\Http\Controllers\Front\CheckoutController;
 use App\Http\Controllers\Front\CourseChapterController;
 use App\Http\Controllers\Front\CoursePageController;
+use App\Http\Controllers\Front\EnrolledCourseController;
 use App\Http\Controllers\Front\OrderController;
 use App\Http\Controllers\Front\PaymentController;
 use App\Http\Controllers\Front\WithdrawController;
@@ -41,6 +42,12 @@ Route::controller(ProfileController::class)->middleware('auth:web')->group(funct
     Route::put('/user/profile/update-social/{id}', 'updateSocial')->name('student.update-social');
     Route::put('/instructor/profile/update-payout/{id}', 'updatePayout')->name('instructor.update-payout');
 });
+
+Route::get('/profile/enrollment', [EnrolledCourseController::class,'index'])->name('student.enrollment');
+Route::get('/course-player/{slug}', [EnrolledCourseController::class,'show'])->name('student.course-player');
+
+Route::get('/get-lesson-content', [EnrolledCourseController::class,'getLessonContent'])->name('student.lesson-content');
+
 
 // create course routes 
 Route::middleware('auth:web')->prefix('instructor/dashboard')->name('instructor.')->group(function () {

@@ -41,6 +41,11 @@ class CourseController extends Controller
         if($course->thumbnail && file_exists(public_path($course->thumbnail))){
             unlink(public_path($course->thumbnail));
         }
+
+        if ($course->enrollments()->exists()) {
+            return redirect()->back()->with('error', 'Cannot delete course with enrollments');
+        }
+        
         $course->delete();
 
         return redirect()->back()->with('success','Course deleted successfully');

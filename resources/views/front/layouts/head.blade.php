@@ -29,3 +29,5 @@
     <link rel="stylesheet" href="{{ asset('vendor/laravel-filemanager/css/filemanager.css') }}">
     @livewireStyles
 </head>
+
+

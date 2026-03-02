@@ -82,8 +82,8 @@
 
             <div class="col-xl-12 mt-4 d-flex justify-content-between">
                 <button type="button" wire:click="backStep" class="btn btn-outline-secondary me-2">Back</button>
-                <button type="button" wire:click="saveAll" class="btn btn-primary">Next And
-                    Save</button>
+                <button type="submit" wire:click="nextStep"  class="btn btn-primary">Next 
+                    </button>
             </div>
         </div>
     </form>

@@ -32,12 +32,12 @@
                                 </a>
                             </li>
                             <li>
-                                <a href="dashboard_courses.html">
+                                <a href="{{ route('student.enrollment') }}" @if (request()->routeIs('student.enrollment')) class="active" @endif>
                                     <div class="img">
                                         <img src="{{ asset('user-assets') }}/images/dash_icon_2.png" alt="icon"
                                             class="img-fluid w-100">
                                     </div>
-                                    Courses
+                                    Enrollment Courses
                                 </a>
                             </li>
                             <li>
