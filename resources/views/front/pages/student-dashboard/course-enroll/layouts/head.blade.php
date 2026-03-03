@@ -9,6 +9,7 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <meta name="url" content="{{ url('/') }}">
     <meta name="lesson-content-url" content="{{ route('student.lesson-content') }}">
+    <meta name="update-watch-url" content="{{ route('student.update-watch-history') }}">
     <link rel="stylesheet" href="{{ asset('user-assets') }}/css/animated_barfiller.css">
     <link rel="stylesheet" href="{{ asset('user-assets') }}/css/slick.css">
     <link rel="stylesheet" href="{{ asset('user-assets') }}/css/venobox.min.css">

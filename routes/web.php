@@ -47,6 +47,8 @@ Route::get('/profile/enrollment', [EnrolledCourseController::class,'index'])->na
 Route::get('/course-player/{slug}', [EnrolledCourseController::class,'show'])->name('student.course-player');
 
 Route::get('/get-lesson-content', [EnrolledCourseController::class,'getLessonContent'])->name('student.lesson-content');
+Route::post('/update-watch-history', [EnrolledCourseController::class,'updateWatchHistory'])->name('student.update-watch-history');
+Route::post('/update-complete-lesson', [EnrolledCourseController::class,'updateCompleteLesson'])->name('student.update-complete-lesson');
 
 
 // create course routes 

@@ -15657,3 +15657,8 @@ footer {
     -ms-border-radius: 0px !important;
     -o-border-radius: 0px !important;
 }
+
+.form-check-label.lesson.active {
+    color: blue !important;
+    font-weight: 600;
+}

@@ -40,3 +40,24 @@
 <!--main/custom js-->
 <script src="{{ asset('user-assets') }}/js/main.js"></script>
 <script src="{{ asset('user-assets') }}/js/videojs-vimeo.umd.js"></script>
+
+<script> 
+$(function () {
+    let lessons= $('.lesson');
+
+    $.each(lessons, function (index, value) {
+        let chapterId = $(value).data('chapter-id');
+        let courseId = $(value).data('course-id');
+        let lessonId = $(value).data('lesson-id');
+
+        if(
+        chapterId == {{ $watchHistory->chapter_id }} && 
+        courseId == {{ $watchHistory->course_id }} &&
+         lessonId == {{ $watchHistory->lesson_id }}){
+             $(value).click();
+             $(value).addClass('active');
+             $(value).closest('.accordion-collapse').addClass('show');
+        }
+    })
+})
+</script>

@@ -18,7 +18,7 @@
         <div class="col-12">
             <div class="wsus__course_header">
                 <a href="index.html"><i class="fas fa-angle-left"></i> Speaking English for Beginners</a>
-                <p>Your Progress: 20 of 15 (75%)</p>
+                <p>Your Progress: {{ $lessonCount }} of {{ count($watchedLessonIds) }} ({{ count($watchedLessonIds)  / $lessonCount * 100  }}%)</p>
             </div>
         </div>
 
@@ -784,9 +784,7 @@
                         aria-labelledby="pills-home-tab" tabindex="0">
                         <div class="video_about">
                             <h1>About this course</h1>
-                            <p class="short_description">In this course, you will learn the complete Laravel 9 from
-                                scratch - This course is for
-                                beginner to advanced</p>
+                            <p class="short_description about_description"></p>
 
                             <div class="table-responsive">
                                 <table class="table">
@@ -1157,14 +1155,16 @@
                             <span>5/5</span>
                         </button>
                     </h2>
-                    <div id="collapse-{{ $chapter->id }}" class="accordion-collapse collapse show"
+                    <div id="collapse-{{ $chapter->id }}" class="accordion-collapse collapse"
                         data-bs-parent="#accordionExample">
                         <div class="accordion-body">
                             @foreach ($chapter->lessons as $lesson)
-                            <div class="form-check lesson" data-lesson-id="{{ $lesson->id }}"
-                                data-course-id="{{ $chapter->course_id }}" data-chapter-id="{{ $chapter->id }}">
-                                <input class="form-check-input" type="checkbox" value="">
-                                <label class="form-check-label">
+                            <div class="form-check" >
+                                <input class="form-check-input completed" type="checkbox" value="" data-lesson-id="{{ $lesson->id }}"
+                                data-course-id="{{ $chapter->course_id }}"
+                                 data-chapter-id="{{ $chapter->id }}" {{ in_array($lesson->id, $watchedLessonIds) ? 'checked' : '' }} >
+                                <label class="form-check-label lesson" data-lesson-id="{{ $lesson->id }}"
+                                data-course-id="{{ $chapter->course_id }}" data-chapter-id="{{ $chapter->id }}"> 
                                     {{ $lesson->title }}
                                     <span>
                                         <img src="{{ asset('user-assets') }}/images/video_icon_black_2.png" alt="video"

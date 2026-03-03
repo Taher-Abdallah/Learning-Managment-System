@@ -1,6 +1,7 @@
 const csrf_token = $('meta[name="csrf-token"]').attr('content');
-const base_url = $('meta[name="base-url"]').attr('content');
+const base_url = $('meta[name="url"]').attr('content');
 const lessonUrl = $('meta[name="lesson-content-url"]').attr('content');
+const UpdateWatchHistory = $('meta[name="update-watch-url"]').attr('content');
 
 
 
@@ -23,10 +24,26 @@ function playerHtml(source_type, source) {
                     return player;
                 }
 
-            }
+}
+            
+
+function updatePostHistory(ChapterId,LessonId,CourseId) {
+    $.ajax({
+        method:'POST',
+        url: UpdateWatchHistory,
+        data: {
+            '_token': csrf_token,
+            'chapter_id': ChapterId,
+            'lesson_id': LessonId,
+            'course_id': CourseId
+        }
+    })
+}
 
 $('.lesson').on('click', function () {
 
+    $('.lesson').removeClass('active');
+    $(this).addClass('active');
     let ChapterId = $(this).data('chapter-id');
     let LessonId = $(this).data('lesson-id');
     let CourseId = $(this).data('course-id');
@@ -44,6 +61,9 @@ $('.lesson').on('click', function () {
         success: function (response) {
             $('.video_holder').html(playerHtml(response.storage, response.file_path));
 
+            //desc
+            $('.about_description').html(response.description);
+
             if(videojs.getPlayers()['vid1']) {
                 videojs.getPlayers()['vid1'].dispose();
             }
@@ -53,11 +73,34 @@ $('.lesson').on('click', function () {
                     this.play();
                 })
             }
+
+            updatePostHistory(ChapterId,LessonId,CourseId);
         }
 
 
 
 
+    })
+
+});
+
+$('.completed').on('click', function () {
+
+    let ChapterId = $(this).data('chapter-id');
+    let LessonId = $(this).data('lesson-id');
+    let CourseId = $(this).data('course-id');
+
+
+
+    $.ajax({
+        method:'POST',
+        url: `${base_url}/update-complete-lesson`,
+        data: {
+            '_token': csrf_token,
+            'chapter_id': ChapterId,
+            'lesson_id': LessonId,
+            'course_id': CourseId
+        },
     })
 
 });
