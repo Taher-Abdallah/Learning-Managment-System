@@ -10,6 +10,7 @@ use App\Http\Controllers\Admin\Auth\PasswordResetLinkController;
 use App\Http\Controllers\Admin\Auth\RegisteredUserController;
 use App\Http\Controllers\Admin\Auth\VerifyEmailController;
 use App\Http\Controllers\Admin\CategoryController;
+use App\Http\Controllers\Admin\CertificateBuilderController;
 use App\Http\Controllers\Admin\CourseController;
 use App\Http\Controllers\Admin\CourseLanguageController;
 use App\Http\Controllers\Admin\CourseLevelController;
@@ -21,6 +22,7 @@ use App\Http\Controllers\Admin\PayoutGatewayController;
 use App\Http\Controllers\Admin\PayoutRequestController;
 use App\Http\Controllers\Admin\SettingController;
 use App\Http\Controllers\Admin\SubCategoryController;
+use App\Models\CertificateBuilder;
 use Illuminate\Support\Facades\Route;
 
 Route::name('admin.')->prefix('admin')->group(function () {
@@ -123,11 +125,14 @@ Route::middleware('auth:admin')->prefix('admin')->name('admin.')->group(function
         Route::resource('payout-settings', PayoutGatewayController::class);
 
         // Payout Request Routes
-
-
         Route::get('/payout-request', [PayoutRequestController::class, 'index'])->name('payout-request.index');
         Route::get('/payout-request/show/{withdraw}', [PayoutRequestController::class, 'show'])->name('payout-request.show');
         Route::put('/payout-request/update-status/{withdraw}', [PayoutRequestController::class, 'update'])->name('payout-request.update');
+
+        //Certificate Routes
+         Route::get('/certificate', [CertificateBuilderController::class, 'index'])->name('certificates.index');
+         Route::post('/certificate/update', [CertificateBuilderController::class, 'update'])->name('certificates.update');
+
 
 
 

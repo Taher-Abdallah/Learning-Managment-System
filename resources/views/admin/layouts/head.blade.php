@@ -10,6 +10,9 @@
     <link href="{{ asset('admin-assets') }}/css/tabler-payments.min.css?1692870487" rel="stylesheet" />
     <link href="{{ asset('admin-assets') }}/css/tabler-vendors.min.css?1692870487" rel="stylesheet" />
     <link href="{{ asset('admin-assets') }}/css/demo.min.css?1692870487" rel="stylesheet" />
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/jqueryui/1.13.2/themes/base/jquery-ui.min.css">
+
     <style>
         @import url('https://rsms.me/inter/inter.css');
 
