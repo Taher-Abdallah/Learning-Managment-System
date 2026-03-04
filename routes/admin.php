@@ -15,6 +15,7 @@ use App\Http\Controllers\Admin\CourseController;
 use App\Http\Controllers\Admin\CourseLanguageController;
 use App\Http\Controllers\Admin\CourseLevelController;
 use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\HeroController;
 use App\Http\Controllers\Admin\InstructorRequestController;
 use App\Http\Controllers\Admin\OrderController;
 use App\Http\Controllers\Admin\PaymentSettingController;
@@ -132,6 +133,8 @@ Route::middleware('auth:admin')->prefix('admin')->name('admin.')->group(function
         //Certificate Routes
          Route::get('/certificate', [CertificateBuilderController::class, 'index'])->name('certificates.index');
          Route::post('/certificate/update', [CertificateBuilderController::class, 'update'])->name('certificates.update');
+
+         Route::resource('hero', HeroController::class);
 
 
 

@@ -1,6 +1,8 @@
 @extends('admin.layouts.master')
 
 @section('content')
+
+
 <div class="container-fluid">
     <div class="row">
         <div class="col-12">
@@ -26,6 +28,7 @@
                                 </li>
                             </ul>
                         </div>
+
                         <div class="card-body">
                             <div class="tab-content">
                                 <div class="tab-pane active show" id="paybal-setting" role="tabpanel">
